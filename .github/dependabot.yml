@@ -1,0 +1,9 @@
+version: 2
+updates:
+  # Only Cargo: the GitHub Actions are pinned deliberately (the release
+  # service verifies the build steps) and are updated by hand.
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5

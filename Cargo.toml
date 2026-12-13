@@ -1,0 +1,33 @@
+[package]
+name = "chrono-iana-tz"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "IANA time zones for chrono with current tz data (2026f): chrono-tz-compatible API, offsets from the maintained jiff-tzdb database"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/testgitorg-1/chrono-iana-tz"
+documentation = "https://docs.rs/chrono-iana-tz"
+readme = "README.md"
+keywords = ["chrono", "timezone", "tz", "iana", "tzdata"]
+categories = ["date-and-time"]
+include = ["src/**", "Cargo.toml", "README.md", "CHANGELOG.md", "LICENSE-MIT", "LICENSE-APACHE"]
+
+[features]
+## `Serialize`/`Deserialize` for `Tz` (as the zone name), like chrono-tz's `serde` feature.
+serde = ["dep:serde"]
+## Accepted for compatibility with chrono-tz; `Tz::from_str_insensitive` is always available.
+case-insensitive = []
+
+[dependencies]
+chrono = { version = "0.4.41", default-features = false, features = ["std"] }
+jiff = { version = "1.1", default-features = false, features = ["std"] }
+jiff-tzdb = "1.0"
+serde = { version = "1.0.100", optional = true, default-features = false, features = ["std"] }
+
+[dev-dependencies]
+# Reference implementation for the differential tests; never linked into the library.
+chrono-tz = "=0.10.4"
+serde_json = "1"
+
+[package.metadata.docs.rs]
+all-features = true
